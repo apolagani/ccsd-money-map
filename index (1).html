@@ -69,7 +69,7 @@
   .canvas{padding:0 22px}
   .node{min-width:0}.node .body{min-width:0;flex:1}.node .chip{justify-content:center}
   .tier.left{padding-left:0;justify-content:center}
-  .resource-row{display:grid;grid-template-columns:1.7fr 1.1fr .8fr 1.15fr;gap:18px}
+  .resource-row{display:grid;grid-template-columns:1.7fr 1.05fr .8fr .95fr 1fr;gap:16px}
   .allocations{display:grid;grid-template-columns:1fr 1fr 1.55fr 1fr}
   .allocations .node .chip{padding:10px 8px}
   #instrpanel{max-width:360px} #supportpanel{max-width:700px}
@@ -111,7 +111,7 @@
   .iep-steps{list-style:none;counter-reset:iep;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 16px;padding:0}
   .iep-steps li{counter-increment:iep;position:relative;background:#F5F8FC;border:1px solid var(--ccsd-lightblue);border-radius:5px;padding:38px 14px 14px;font-size:12px;line-height:1.5;color:var(--ccsd-darkgray)}
   .iep-steps li::before{content:counter(iep);position:absolute;top:11px;left:14px;width:20px;height:20px;border-radius:50%;background:var(--ccsd-blue);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
-  .iep-steps li b{display:block;color:var(--ccsd-navy);font-size:13px;margin-bottom:3px}
+  .iep-steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:1050px){.iep-steps.three{grid-template-columns:1fr}}.iep-steps li b{display:block;color:var(--ccsd-navy);font-size:13px;margin-bottom:3px}
   .iep-flow>p{margin:0;font-size:11.5px;line-height:1.6;color:var(--ccsd-darkgray)}
   .iep-flow>p b{color:var(--ccsd-navy)}
   .parallel-flow span small{display:block;font-weight:600;font-size:11px;color:var(--ccsd-blue);margin-top:2px}
@@ -143,10 +143,11 @@
 
     <!-- ROW B: what actually makes up the General Fund -->
     <div class="tier left resource-row" style="margin-bottom:54px">
-      <div class="node green" id="statshare"><span class="label">Available resources ($3.91B)</span><div class="body">State share to General Fund<div class="sub">base $2.710B + transport $135M + special ed $453M + other state programs $87M</div></div><div class="chip" title="$3,385,410,438">$3.39B</div></div>
+      <div class="node green" id="statshare"><span class="label">Available resources ($3.91B)</span><div class="body">State share to General Fund<div class="sub">base $2.710B + transport $135M + special ed $453M + other state programs $87M</div></div><div class="chip">$3.57B</div></div>
       <div class="node green" id="local"><div class="body">Local Sources<div class="sub">interest, fees, tuition &amp; other local revenue</div></div><div class="chip" title="$63,119,790">$63M</div></div>
       <div class="node green" id="fed"><div class="body">Federal<div class="sub">in the General Fund</div></div><div class="chip" title="$3,190,000">$3.2M</div></div>
-      <div class="node grey" id="carry"><div class="body">Carryover & Other<div class="sub">opening fund balance + other financing sources</div></div><div class="chip" title="$461,224,983">$461M</div></div>
+      <div class="node grey" id="carry"><div class="body">Carryover<div class="sub">opening fund balance</div></div><div class="chip" title="$423,624,983">$423.6M</div></div>
+      <div class="node grey" id="otherfin"><div class="body">Other financing<div class="sub">bond proceeds &amp; asset sales</div></div><div class="chip" title="$37,600,000">$37.6M</div></div>
     </div>
 
     <!-- ROW C: hub -->
@@ -156,20 +157,20 @@
 
     <!-- ROW D: how the resources are allocated -->
     <div class="tier allocations" style="margin-bottom:52px;gap:18px">
-      <div class="node gold" id="instr"><span class="label">How it's allocated ($3.91B)</span><div class="body">Instruction &amp; programs<div class="sub">56% of operating spending</div></div><div class="chip" title="$1,665,989,696">$1.67B</div></div>
-      <div class="node gold" id="support"><div class="body">Support Services<div class="sub">44% of operating spending</div></div><div class="chip" title="$1,318,051,852">$1.32B</div></div>
+      <div class="node gold" id="instr"><span class="label">How it's allocated ($3.91B)</span><div class="body">Direct instruction &amp; programs<div class="sub">56% of operating spending</div></div><div class="chip" title="$1,665,989,696">$1.67B</div></div>
+      <div class="node gold" id="support"><div class="body">Student &amp; instructional support services<div class="sub">44% of operating spending</div></div><div class="chip" title="$1,318,051,852">$1.32B</div></div>
       <div class="node grey" id="transfers"><div class="body">Transfers to other funds<div class="sub">$737M Special Ed + $13M Gifted &amp; Talented<br><a href="#special-education">Follow the special education transfer &darr;</a></div></div><div class="chip" title="$750,301,166">$750M</div></div>
       <div class="node grey" id="reserve"><div class="body">Ending fund balance<div class="sub">retained, not spent</div></div><div class="chip" title="$178,602,497">$179M</div></div>
     </div>
 
     <!-- ROW E: children grouped in enclosed panels -->
     <div class="grouprow" id="general-details">
-      <div class="group" id="instrpanel"><span class="glabel">Instruction &rarr;</span>
+      <div class="group" id="instrpanel"><span class="glabel">Direct instruction &amp; programs &rarr;</span>
         <div class="node goldlt"><div class="body">Regular Programs<div class="sub">classroom teachers, aides, supplies</div></div><div class="chip" title="$1,557,580,763">$1.56B</div></div>
         <div class="node goldlt" id="gf-special"><div class="body">Special programs in General Fund<div class="sub">Separate from the transfer below</div></div><div class="chip" title="$8,202,001">$8.2M</div></div>
         <div class="node goldlt"><div class="body">Other programs<div class="sub">CTE, other PK–12, community &amp; activities</div></div><div class="chip" title="$100,206,931">$100.2M</div></div>
       </div>
-      <div class="group" id="supportpanel"><span class="glabel">Support Services &rarr;</span>
+      <div class="group" id="supportpanel"><span class="glabel">Student &amp; instructional support services &rarr;</span>
         <div class="node goldlt"><div class="body">Operations & maintenance</div><div class="chip" title="$452,797,531">$453M</div></div>
         <div class="node goldlt"><div class="body">School administration</div><div class="chip" title="$222,521,475">$223M</div></div>
         <div class="node goldlt"><div class="body">Student support</div><div class="chip" title="$159,870,598">$160M</div></div>
@@ -184,14 +185,14 @@
     <section class="special-section" id="special-education" aria-labelledby="special-title">
       <div class="section-heading"><span class="eyebrow">Follow the $737M transfer</span><h2 id="special-title">Special education &amp; IEPs</h2><p>A separate fund that pays for the services written into students&rsquo; IEPs (Individualized Education Programs), supported by the General Fund and direct state aid.</p></div>
       <div class="iep-strip" aria-label="Students with IEPs at CCSD">
-        <div class="iep-stat"><b>42,899</b><span>students with an IEP in 2024&ndash;25</span></div>
-        <div class="iep-stat alert"><b>14.5%</b><span>of CCSD students, above the 13% of enrollment the state fully funds</span></div>
-        <div class="iep-stat"><b>~4,400</b><span>students over that cap, who count for only half funding under state law</span></div>
-        <div class="iep-stat"><b>~$21,000</b><span>Special Ed Fund budget per student with an IEP (FY2027 budget, 2024&ndash;25 count)</span></div>
+        <div class="iep-stat"><b>40,624</b><span>students with an IEP in fall 2026 (FY2027 Count Day)</span></div>
+        <div class="iep-stat alert"><b>15.2%</b><span>of CCSD students, above the 13% of enrollment the state fully funds</span></div>
+        <div class="iep-stat"><b>~6,000</b><span>students over that cap, who count for only half funding under state law</span></div>
+        <div class="iep-stat"><b>~$22,100</b><span>Special Ed Fund budget per student with an IEP (FY2027 budget, fall 2026 count)</span></div>
       </div>
       <div class="tier se-inputs">
         <div class="node grey" id="se-transfer"><span class="label">From transfers above</span><div class="body">General Fund transfer<div class="sub">Same $737M already allocated above</div></div><div class="chip" title="$737,220,408">$737.2M</div></div>
-        <div class="node source" id="se-state"><span class="label">Additional state funding</span><div class="body">Special Education Services Account<div class="sub">Direct state aid based on the number of students with IEPs</div><i class="iep-tag">Scales with IEP count</i></div><div class="chip" title="$161,994,636">$162.0M</div></div>
+        <div class="node source" id="se-state"><span class="label">Additional state funding</span><div class="body">Special Education Services Account<div class="sub">Direct state aid based on the number of students with IEPs</div></div><div class="chip" title="$161,994,636">$162.0M</div></div>
       </div>
       <div class="tier se-hub-row">
         <div class="node special" id="se-fund"><span class="label">Dedicated special education account</span><div class="body">CCSD Special Education Fund<div class="sub">Pays for IEP services &middot; resources = spending</div></div><div class="chip" title="$899,215,044">$899.2M</div></div>
@@ -200,16 +201,16 @@
         <div class="se-column">
           <div class="node gold" id="se-programs"><div class="body">Special programs<div class="sub">Instruction + program-level support</div></div><div class="chip" title="$789,295,516">$789.3M</div></div>
           <div class="group se-detail" id="se-program-detail"><span class="glabel">Program spending</span>
-            <div class="node goldlt"><div class="body">Instruction<div class="sub">Staff who deliver IEP instruction; 99% salaries &amp; benefits</div><i class="iep-tag">IEP service</i></div><div class="chip" title="$748,621,039">$748.6M</div></div>
+            <div class="node goldlt"><div class="body">Instruction<div class="sub">Staff who deliver IEP instruction; 99% salaries &amp; benefits</div></div><div class="chip" title="$748,621,039">$748.6M</div></div>
             <div class="node goldlt"><div class="body">Other direct support</div><div class="chip" title="$38,167,458">$38.2M</div></div>
-            <div class="node goldlt"><div class="body">Program-level transportation</div><div class="chip" title="$2,507,020">$2.5M</div></div>
+            <div class="node goldlt"><div class="body">Program-level transportation<div class="sub">Purchased trips charged straight to the special education program, such as field trips; no district drivers or buses</div></div><div class="chip" title="$2,507,020">$2.5M</div></div>
           </div>
         </div>
         <div class="se-column">
-          <div class="node gold" id="se-support"><div class="body">Support services<div class="sub">Outside the special-programs subtotal</div></div><div class="chip" title="$109,919,528">$109.9M</div></div>
-          <div class="group se-detail" id="se-support-detail"><span class="glabel">Support spending</span>
-            <div class="node goldlt"><div class="body">Student transportation<div class="sub">A related service IEP teams can require; separate from $2.5M in programs</div><i class="iep-tag">IEP service</i></div><div class="chip" title="$109,060,186">$109.1M</div></div>
-            <div class="node goldlt"><div class="body">Student support</div><div class="chip" title="$632,624">$633K</div></div>
+          <div class="node gold" id="se-support"><div class="body">Student &amp; instructional support services<div class="sub">Outside the special-programs subtotal</div></div><div class="chip" title="$109,919,528">$109.9M</div></div>
+          <div class="group se-detail" id="se-support-detail"><span class="glabel">Student &amp; instructional support spending</span>
+            <div class="node goldlt"><div class="body">Student transportation<div class="sub">The district&rsquo;s daily bus service for students whose IEP requires it: drivers, aides, benefits and fuel</div></div><div class="chip" title="$109,060,186">$109.1M</div></div>
+            <div class="node goldlt"><div class="body">Student support<div class="sub">Salaries &amp; benefits for staff who support students outside the classroom; no transportation</div></div><div class="chip" title="$632,624">$633K</div></div>
             <div class="node goldlt"><div class="body">Operations &amp; maintenance</div><div class="chip" title="$226,718">$227K</div></div>
           </div>
         </div>
@@ -218,20 +219,24 @@
         </div>
       </div>
       <div class="se-reconcile"><strong>$737,220,408 + $161,994,636 = $899,215,044</strong><span>One transfer + direct state aid. The transfer is counted once when combining funds.</span></div>
+      <aside class="iep-flow state-funding" id="state-special-ed" aria-label="How the state funds the special education allocation">
+        <div class="eyebrow">How the state funds the special education allocation</div>
+        <ol class="iep-steps three">
+          <li><b>PCFP Local Special Education &middot; $453.0M</b>State money inside the Pupil-Centered Funding Plan. It is set from what the district has spent locally on special education in the past, not from the IEP count. It is paid into the General Fund, where it is part of the $3.57B state share.</li>
+          <li><b>Special Education Services Account &middot; $162.0M</b>State money paid per student with an IEP: full rate up to 13% of enrollment, half rate above that. It is paid straight into the Special Education Fund and never passes through the General Fund.</li>
+          <li><b>General Fund transfer &middot; $737.2M</b>The district moves this from the General Fund to cover the rest of the fund. The $453.0M above offsets part of it; the remaining $284.2M comes from the General Fund&rsquo;s other resources.</li>
+        </ol>
+        <p><b>Putting it together.</b> $899.2M Special Education Fund = $162.0M direct state aid + $737.2M General Fund transfer. Counting both state streams, the state provides $615.0M (68%) of special education funding and the district&rsquo;s general resources provide $284.2M (32%). The $453.0M and the $737.2M are not added together: the first is money coming into the General Fund, the second is money leaving it.</p>
+      </aside>
       <aside class="iep-flow" aria-label="How an IEP turns into funding">
         <div class="eyebrow">How an IEP turns into dollars</div>
         <ol class="iep-steps">
           <li><b>Evaluation &amp; IEP</b>A team evaluates the student. If they qualify, the team writes an IEP listing the instruction, related services and supports they get.</li>
-          <li><b>Counted for state aid</b>Each student with an IEP counts toward state special ed aid, up to 13% of enrollment. Students past that count at half rate.</li>
-          <li><b>Money reaches the fund</b>That count drives the $162.0M in state aid. The General Fund transfers $737.2M to cover the rest so the fund balances.</li>
+          <li><b>Counted for state aid</b>Each student with an IEP counts toward the state&rsquo;s Special Education Services Account, up to 13% of enrollment. Students past that count at half rate.</li>
+          <li><b>Money reaches the fund</b>The count sets only the $162.0M of direct state aid. The other $737.2M is a General Fund transfer, which does not move with the count.</li>
           <li><b>Services delivered</b>The fund pays for IEP instruction, related services, transportation, supervision, and supplies and equipment.</li>
         </ol>
-        <p><b>Not every special ed dollar follows the IEP count.</b> The $453M &ldquo;PCFP Special Education&rdquo; amount inside the General Fund was set from past local spending; it is $453.03M in FY2026 actuals and in both the FY2027 final and amended final budgets. Federal IDEA grants are mostly allocated from late-1990s child counts plus population and poverty, not this year&rsquo;s IEP count. <a href="https://www.leg.state.nv.us/nrs/nrs-387.html#NRS387Sec122" target="_blank" rel="noopener">NRS 387.122 &#8599;</a> &middot; <a href="https://www.leg.state.nv.us/nrs/nrs-387.html#NRS387Sec047" target="_blank" rel="noopener">NRS 387.047 &#8599;</a> &middot; <a href="https://www.leg.state.nv.us/division/fiscal/K-12Education/PupilCentered/PupilCentered2025.pdf#page=11" target="_blank" rel="noopener">LCB PCFP overview &#8599;</a> &middot; <a href="https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/nv_commission_sped_funding_053124_3bc03e8db4.pdf#page=5" target="_blank" rel="noopener">NDE special ed funding &#8599;</a></p>
-      </aside>
-      <aside class="parallel-funding" aria-label="Additional federal special education funding route">
-        <div class="eyebrow">Additional route &middot; Outside the $899.2M fund</div>
-        <div class="parallel-flow"><span>Federal IDEA grants<small>$63.7M spent in FY2025</small></span><b aria-hidden="true">→</b><span>Nevada Department<br>of Education</span><b aria-hidden="true">→</b><span>CCSD Federal<br>Projects Fund</span><b aria-hidden="true">→</b><span>IEP services for<br>eligible students</span></div>
-        <p>The $63.7M is FY2025 actual spending ($62.4M Part B grants to states + $1.3M preschool), not an FY2027 budget figure, so it is not added to any FY2027 total here. <a href="https://resources.finalsite.net/images/v1772555081/ccsdnet/swiie6cwphteqr2e8bab/2025-ACFR-2-26-2026.pdf#page=282" target="_blank" rel="noopener">CCSD FY2025 ACFR, printed p. 253 ↗</a> · <a href="https://resources.finalsite.net/images/v1771951633/ccsdnet/zozf04giqlc5c0fes2uf/policies.pdf#page=6" target="_blank" rel="noopener">Fund accounting policy ↗</a></p>
+        <p><b>Only the $162.0M follows the IEP count.</b> The $453.0M of PCFP Local Special Education in the FY2027 General Fund is set from past local spending, so it does not change with this year&rsquo;s count. The General Fund transfer is sized to cover whatever the fund still needs. <a href="https://www.leg.state.nv.us/nrs/nrs-387.html#NRS387Sec122" target="_blank" rel="noopener">NRS 387.122 &#8599;</a> &middot; <a href="https://www.leg.state.nv.us/division/fiscal/K-12Education/PupilCentered/PupilCentered2025.pdf#page=11" target="_blank" rel="noopener">LCB PCFP overview &#8599;</a> &middot; <a href="https://webapp-strapi-paas-prod-nde-001.azurewebsites.net/uploads/nv_commission_sped_funding_053124_3bc03e8db4.pdf#page=5" target="_blank" rel="noopener">NDE special ed funding &#8599;</a></p>
       </aside>
     </section>
   </div>
@@ -243,15 +248,14 @@
     <span><i class="sw" style="background:var(--grey-bg);border:1px solid var(--ccsd-gray)"></i>Carryover, transfers &amp; ending balance</span>
     <span><i class="sw" style="background:#fff;border:2px solid var(--ccsd-blue)"></i>Separate weighted allocation</span>
     <span><i class="sw" style="background:var(--ccsd-darkgray)"></i>Special Education Fund</span>
-    <span><i class="iep-tag">IEP</i>Tied to students&rsquo; IEPs</span>
   </div>
 
   <div class="note">
-    <p><b>Read it top to bottom.</b> Nevada&rsquo;s PCFP provides $3.70B: $3.39B enters the General Fund and $310M goes to separate weighted funds. The General Fund&rsquo;s $3.39B includes $453,025,801 of &ldquo;PCFP &ndash; Local Special Education.&rdquo; It is already part of the General Fund resources, not another payment into the Special Education Fund. A further $162M from the state&rsquo;s Special Education Services Account goes straight to the Special Education Fund. <span class="src">Schedules B-1 and BB, pp. 2, 5</span></p>
-    <p><b>What the special education branch shows.</b> The $899.2M Special Education Fund receives $737.2M from the General Fund and $162.0M directly from the state&rsquo;s Special Education Services Account. Its spending is $789.3M in special programs and $109.9M in support services. No interdistrict payments are budgeted. <span class="src">Schedules BB, BB-2 and T, pp. 16&ndash;22, 106</span></p>
-    <p><b>Where IEPs fit.</b> An IEP is the legal plan that spells out a student&rsquo;s special education services. In 2024&ndash;25, 42,899 CCSD students had one, 14.49% of 296,145 students on validation day. State law funds students with disabilities up to 13% of enrollment, with half funding above that, so roughly 4,400 CCSD students fall past the cap. The per-student figures divide FY2027 budget amounts by that 2024&ndash;25 count, so treat them as rough averages, not funding rates. <a href="https://nevadareportcard.nv.gov/PDF/2025/02.E.pdf#page=17" target="_blank" rel="noopener">Nevada Report Card 2024&ndash;25 &#8599;</a> &middot; <a href="https://www.leg.state.nv.us/nrs/nrs-387.html#NRS387Sec122" target="_blank" rel="noopener">NRS 387.122 &#8599;</a></p>
+    <p><b>Read it top to bottom.</b> Nevada&rsquo;s PCFP provides $3.70B: $3.57B enters the General Fund and $310M goes to separate weighted funds. The General Fund&rsquo;s $3.57B includes $453,025,801 of &ldquo;PCFP &ndash; Local Special Education.&rdquo; It is already part of the General Fund resources, not another payment into the Special Education Fund. A further $162M from the state&rsquo;s Special Education Services Account goes straight to the Special Education Fund and is not part of the $3.70B. <span class="src">Schedules B-1 and BB, pp. 2, 5</span></p>
+    <p><b>What the special education branch shows.</b> The $899.2M Special Education Fund receives $737.2M from the General Fund and $162.0M directly from the state&rsquo;s Special Education Services Account. Its spending is $789.3M in special programs and $109.9M in student and instructional support services. No interdistrict payments are budgeted. <span class="src">Schedules BB, BB-2 and T, pp. 16&ndash;22, 106</span></p>
+    <p><b>Where IEPs fit.</b> An IEP is the legal plan that spells out a student&rsquo;s special education services. On Enrollment Count Day (Day 15, August 28, 2026), 40,624 CCSD students had one, 15.24% of the 266,545 students in the district&rsquo;s PCFP base enrollment, which leaves out pre-K. State law funds students with disabilities up to 13% of enrollment, with half funding above that, so roughly 6,000 CCSD students fall past the cap. The per-student figures divide FY2027 budget amounts by that fall 2026 count, so treat them as rough averages, not funding rates. <span class="src">CCSD Business and Finance Unit, Count Day student counts</span> &middot; <a href="https://www.leg.state.nv.us/nrs/nrs-387.html#NRS387Sec122" target="_blank" rel="noopener">NRS 387.122 &#8599;</a></p>
     <p><b>Special education also appears outside this fund.</b> The General Fund includes a separate $8.2M special-programs line shown above. Federal grants, including IDEA, support special education through other accounts; the $3.2M General Fund federal node is not CCSD&rsquo;s total federal funding. The $899.2M is a fund total, not a districtwide total for all special education services. <a href="https://ssd.ccsd.net/personnel-and-finance-department/" target="_blank" rel="noopener">CCSD special education finance ↗</a></p>
-    <p><b>Scope and rounding.</b> Every budget figure on this map comes from the &ldquo;Amended Final Approved&rdquo; column of the district&rsquo;s FY2027 Amended Final Budget state forms (forms revised November 19, 2026), for the year ending June 30, 2027; these are planned amounts, not actual spending. The General Fund&rsquo;s 56% / 44% split refers to $2.984B in spending, excluding transfers and the ending balance. Other support is $0.48M of facilities spending. Carryover &amp; Other is the $423.6M opening balance, which equals the audited balance at June 30, 2026, plus $37.6M of other financing sources. The $179M ending balance is retained, not spent. The amended budget is larger than the Final Budget approved in May 2026: General Fund resources rose from $3.886B to $3.913B, and the Special Education Fund from $786.5M to $899.2M. Food service, capital projects and other funds are not drawn; CCSD budgets $8.93B net across all funds. The budget assumes total enrollment of 270,004. IEP counts come from the 2024&ndash;25 Nevada Report Card, not the budget. Figures are rounded; totals use the budget&rsquo;s reported subtotals. <a href="https://www.ccsd.net/about/open-book" target="_blank" rel="noopener">CCSD Open Book ↗</a> &middot; <a href="https://www.ccsd.net/resources/bfu-local-state-and-federal-reporting" target="_blank" rel="noopener">CCSD financial reports ↗</a></p>
+    <p><b>Scope and rounding.</b> Every budget figure on this map comes from the &ldquo;Amended Final Approved&rdquo; column of the district&rsquo;s FY2027 Amended Final Budget state forms (forms revised November 19, 2026), for the year ending June 30, 2027; these are planned amounts, not actual spending. The General Fund&rsquo;s 56% / 44% split between direct instruction &amp; programs and student &amp; instructional support services refers to $2.984B in spending, excluding transfers and the ending balance. Other support is $0.48M of facilities spending. Carryover is the $423.6M opening fund balance, which equals the audited balance at June 30, 2026. Other financing is $37.0M of bond principal plus $0.6M from asset disposals. The $179M ending balance is retained, not spent. The amended budget is larger than the Final Budget approved in May 2026: General Fund resources rose from $3.886B to $3.913B, and the Special Education Fund from $786.5M to $899.2M. Food service, capital projects and other funds are not drawn; CCSD budgets $8.93B net across all funds. The budget assumes total enrollment of 270,004. IEP counts come from the district&rsquo;s August 28, 2026 Count Day, not the budget. Figures are rounded; totals use the budget&rsquo;s reported subtotals. <a href="https://www.ccsd.net/about/open-book" target="_blank" rel="noopener">CCSD Open Book ↗</a> &middot; <a href="https://www.ccsd.net/resources/bfu-local-state-and-federal-reporting" target="_blank" rel="noopener">CCSD financial reports ↗</a></p>
   </div>
   <details class="audit">
     <summary>Check the exact amounts and sources</summary>
@@ -261,7 +265,9 @@
       <tr><td>Weighted funding (English learners $165,749,485 + at-risk $138,365,522 + gifted and talented $6,188,072)</td><td>$310,303,079</td><td>B-1, p. 2</td></tr>
       <tr><td>General Fund local sources</td><td>$63,119,790</td><td>BB, p. 5</td></tr>
       <tr><td>General Fund federal sources</td><td>$3,190,000</td><td>BB, p. 5</td></tr>
-      <tr><td>General Fund opening balance + other financing sources</td><td>$423,624,983 + $37,600,000</td><td>BB, p. 6</td></tr>
+      <tr><td>General Fund opening balance (carryover)</td><td>$423,624,983</td><td>BB, p. 6</td></tr>
+      <tr><td>General Fund other financing sources (bond principal $37,000,000 + asset disposals $600,000)</td><td>$37,600,000</td><td>BB, p. 6</td></tr>
+      <tr><td>General Fund transfer to special education not offset by PCFP Local Special Education ($737,220,408 &minus; $453,025,801)</td><td>$284,194,607</td><td>Calculated</td></tr>
       <tr><td>General Fund total resources</td><td>$3,912,945,210</td><td>BB, p. 6</td></tr>
       <tr><td>General Fund instructional programs (regular $1,557,580,763 + special $8,202,001 + other $100,206,931)</td><td>$1,665,989,696</td><td>BB-2, pp. 7&ndash;12</td></tr>
       <tr><td>General Fund support services $1,317,567,626 + facilities $484,226</td><td>$1,318,051,852</td><td>BB-2, pp. 13&ndash;15</td></tr>
@@ -273,15 +279,14 @@
       <tr><td>Special Education Fund support services</td><td>$109,919,528</td><td>BB-2, pp. 20&ndash;21</td></tr>
       <tr><td>Special Education Fund interdistrict payments</td><td>$0</td><td>BB-2, p. 22; I-1, p. 105</td></tr>
       <tr><td>Budgeted total enrollment, 2026&ndash;27</td><td>270,004</td><td>B-1, p. 2</td></tr>
-      <tr><td>Students with an IEP, CCSD, 2024&ndash;25 validation day</td><td>42,899 (14.49%)</td><td><a href="https://nevadareportcard.nv.gov/PDF/2025/02.E.pdf#page=17">Report Card p. 17</a></td></tr>
-      <tr><td>CCSD students, 2024&ndash;25 validation day (report card basis)</td><td>296,145</td><td><a href="https://nevadareportcard.nv.gov/PDF/2025/02.E.pdf#page=17">Report Card p. 17</a></td></tr>
-      <tr><td>Federal IDEA spending, FY2025 actual (Part B $62,433,853 + Preschool $1,276,297)</td><td>$63,710,150</td><td><a href="https://resources.finalsite.net/images/v1772555081/ccsdnet/swiie6cwphteqr2e8bab/2025-ACFR-2-26-2026.pdf#page=282">ACFR p. 253</a></td></tr>
+      <tr><td>Students with an IEP, CCSD, Count Day (Day 15), August 28, 2026</td><td>40,624 (15.24%)</td><td>CCSD Business and Finance Unit; Infinite Campus FINHRR0001, final</td></tr>
+      <tr><td>PCFP base enrollment, Count Day, August 28, 2026 (K&ndash;12 265,526 + UN 1,019; excludes 3,465 pre-K)</td><td>266,545</td><td>CCSD Business and Finance Unit; Infinite Campus FINHRR0001, final</td></tr>
     </tbody></table></div>
-    <p>The Special Education Fund&rsquo;s instruction and direct-support details are sums of the object rows on printed page 18. Individually rounded line items can differ from a reported subtotal by $1; this map retains the official subtotals. The two transportation lines belong to different budget groupings and together total about $111.6M. Other programs in the General Fund are vocational, English language learner, alternative education, summer school, community service, co-curricular and athletics programs.</p>
-    <p>IEP math: 13% &times; 296,145 = 38,499 students fully funded; 42,899 &minus; 38,499 = 4,400 over the cap. $899,215,044 &divide; 42,899 = $20,961 per student with an IEP; $161,994,636 &divide; 42,899 = $3,776 of direct state aid per student. These mix an FY2027 budget with a 2024&ndash;25 count, and the state uses its own enrollment counts for funding, so they are approximations. Instruction is 99% salaries and benefits ($485,989,032 + $255,056,947 of $748,621,039).</p>
+    <p>The Special Education Fund&rsquo;s instruction and direct-support details are sums of the object rows on printed page 18. Individually rounded line items can differ from a reported subtotal by $1; this map retains the official subtotals. The two transportation lines belong to different budget groupings and together total about $111.6M: program-level transportation ($2,507,020) is entirely purchased services inside the special programs total, while student transportation ($109,060,186) is the busing operation, of which $98.5M is salaries and benefits and $10.5M is supplies. Student support ($632,624) is salaries and benefits only and contains no transportation. Other programs in the General Fund are vocational, English language learner, alternative education, summer school, community service, co-curricular and athletics programs.</p>
+    <p>IEP math: 13% &times; 266,545 = 34,651 students fully funded; 40,624 &minus; 34,651 = 5,973 over the cap. $899,215,044 &divide; 40,624 = $22,135 per student with an IEP; $161,994,636 &divide; 40,624 = $3,988 of direct state aid per student. The state uses its own enrollment counts for funding, and the count base leaves out pre-K, so these are approximations. Instruction is 99% salaries and benefits ($485,989,032 + $255,056,947 of $748,621,039).</p>
     <p>General Fund reconciliation: $2,984,041,548 in expenditures + $750,301,166 in transfers + $178,602,497 in ending balance = $3,912,945,210 in resources (a $1 source rounding difference).</p>
-    <p>Cross-checks: the amended opening balance of $423,624,983 matches the General Fund balance in the FY2026 ACFR at June 30, 2026. The Final Budget column of the same forms matches the May 18, 2026 Board presentation ($3,885,570,811 General Fund, $786,540,695 Special Education Fund, $165,953,910 ending balance). The ACFR copy used has no schedule of federal awards, so the IDEA figure remains the FY2025 actual.</p>
-    <p>Budget figures: FY2027 Amended Final Budget state forms, checked November 19, 2026 · <a href="https://www.ccsd.net/fs/resource-manager/view/2774fff0-560b-4657-997b-b6775fbe1978" target="_blank" rel="noopener">FY2027 Final Budget presentation ↗</a> · <a href="https://www.ccsd.net/resources/bfu-local-state-and-federal-reporting" target="_blank" rel="noopener">CCSD financial reports ↗</a> · IEP sources checked October 21, 2026.</p>
+    <p>Cross-checks: the amended opening balance of $423,624,983 matches the General Fund balance in the FY2026 ACFR at June 30, 2026. The Final Budget column of the same forms matches the May 18, 2026 Board presentation ($3,885,570,811 General Fund, $786,540,695 Special Education Fund, $165,953,910 ending balance).</p>
+    <p>Budget figures: FY2027 Amended Final Budget state forms, checked November 19, 2026 · <a href="https://www.ccsd.net/fs/resource-manager/view/2774fff0-560b-4657-997b-b6775fbe1978" target="_blank" rel="noopener">FY2027 Final Budget presentation ↗</a> · <a href="https://www.ccsd.net/resources/bfu-local-state-and-federal-reporting" target="_blank" rel="noopener">CCSD financial reports ↗</a> · IEP counts provided December 10, 2026; other IEP sources checked October 21, 2026.</p>
   </details>
 </div>
 
@@ -291,7 +296,7 @@
   var green='#1771B7',gold='#7FA3D6',grey='#898A8D',blue='#54565B',navy='#052C49';
   var wires=[
     ['statefund','statshare',navy],['statefund','weighted',green],
-    ['statshare','gf',green],['local','gf',green],['fed','gf',green],['carry','gf',grey],
+    ['statshare','gf',green],['local','gf',green],['fed','gf',green],['carry','gf',grey],['otherfin','gf',grey],
     ['gf','instr',gold],['gf','support',gold],['gf','transfers',grey],['gf','reserve',grey],
     ['instr','instrpanel',gold],['support','supportpanel',gold],
     ['transfers','se-transfer',blue,'transfer'],
